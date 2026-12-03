@@ -33,5 +33,5 @@ permissions:
 
 jobs:
   config-counterpart-merged:
-    uses: nousergon/nousergon-lib/.github/workflows/config-counterpart-guard.yml@46ff3292bcc2b12fad884ca19c3b461fb51b7373  # main, includes nousergon-lib#512
+    uses: nousergon/nousergon-lib/.github/workflows/config-counterpart-guard.yml@6ba98ef933b8f5d70b538a0312f51ddbf050721c  # main, includes nousergon-lib#512
     secrets: inherit
