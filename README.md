@@ -3,11 +3,8 @@
 > Part of [**Crucible**](https://nousergon.ai) — a [Nous Ergon](https://nousergon.ai) product: a harness for rigorous AI/ML experiments in finance, an equity research-and-trading system instrumented end-to-end. Repo and S3 names use the underlying project codename `alpha-engine`.
 
 [![Part of Crucible](https://img.shields.io/badge/Part_of-Crucible-1a73e8?style=flat-square)](https://nousergon.ai)
-[![Python](https://img.shields.io/badge/python-3.13+-blue?style=flat-square)](https://www.python.org/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-1C3D5A?style=flat-square)](https://langchain-ai.github.io/langgraph/)
 [![Anthropic Claude](https://img.shields.io/badge/Anthropic_Claude-1a73e8?style=flat-square)](https://www.anthropic.com/)
-[![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-yellow?style=flat-square)](LICENSE)
-[![Phase 2 · Reliability](https://img.shields.io/badge/Phase_2-Reliability-e9c46a?style=flat-square)](https://github.com/nousergon/nousergon-docs#phase-trajectory)
 
 Multi-agent investment-research pipeline. Six sector teams, a CIO, and a macro economist scan the S&P 500+400 weekly, maintain rolling investment theses, and emit `signals.json` for the rest of the system. Built on LangGraph with Anthropic Claude (Haiku per-team, Sonnet for synthesis).
 
@@ -40,6 +37,31 @@ Decision-artifact capture wraps every LLM call site via `LoadedPrompt` (frontmat
 ## Configuration
 
 This repo is **public**. Agent prompts, scoring weights, universe configuration, and proprietary scoring formulas are gitignored locally and stored in the private [`alpha-engine-config`](https://github.com/nousergon/alpha-engine-config) repo. Architecture and approach are public; specific values are private.
+
+## Development & testing
+
+**What this project is.** The `crucible-research` multi-agent investment-research pipeline: six sector teams, a CIO, and a macro economist that scan the S&P 500+400 weekly and emit `signals.json` for the rest of the Crucible system.
+
+**Why it exists.** Every agent decision in the Crucible system originates here. Capturing each one — with prompt/version metadata, cost telemetry, and replayable inputs — is the substrate that lets later phases measure whether prompt or model changes actually improve agent quality.
+
+**How to run it.** Install the pinned dependencies into a local virtualenv, provide the private configuration described in [Configuration](#configuration), then launch the pipeline entrypoint:
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt        # or: pip install -e .
+python -m crucible_research.main        # runs the six-team + CIO pipeline
+```
+
+**How to test it.** Run the unit suite, then the same coverage-measuring command CI uses from the repository root:
+
+```bash
+pytest tests/ -v
+pytest tests/ -v --cov=. --cov-report=term-missing --cov-fail-under=0
+```
+
+Coverage is measured across the whole repository source tree (`--cov=.`), a single floor is enforced from `pyproject.toml`, and the omissions list is pinned and justified in `tests/test_coverage_scope.py`.
+
+**Where deeper documentation lives.** System overview, Step Function orchestration, and module relationships live in [`nousergon-docs`](https://github.com/nousergon/nousergon-docs); the in-repo code tour and key files live in [`OVERVIEW.md`](OVERVIEW.md).
 
 ## Sister repos
 
