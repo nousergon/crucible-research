@@ -21,12 +21,15 @@ the krepis router, full stop.
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest  # noqa: E402
+from krepis.cost import load_default_pricing  # noqa: E402
 
 from thinktank.client import ThinktankClient, ThinktankLLMError  # noqa: E402
 from thinktank.settings import (  # noqa: E402
@@ -188,7 +191,9 @@ class TestGroupAddressedCost:
             tier, input_tokens=1_000_000, output_tokens=0,
             served_model="deepseek-v4-flash", provider_cost_usd=None,
         )
-        assert cost == pytest.approx(0.14, rel=1e-6)
+        # One million input tokens at the addressed or served model's active rate.
+        card = load_default_pricing().get("deepseek-v4-flash", datetime.now(UTC))
+        assert cost == pytest.approx(card.input_per_1m, rel=1e-6)
 
     def test_unpriceable_call_raises_rather_than_costing_zero(self):
         """A zero would make the monthly budget guard fail OPEN — that guard

@@ -22,12 +22,15 @@ Two properties, both regression-guarded here:
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest  # noqa: E402
+from krepis.cost import load_default_pricing  # noqa: E402
 from krepis.llm import LLMError, LLMUsage  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
@@ -158,7 +161,9 @@ class TestFailedCallIsStillMetered:
         usage = c._usage["pillar"]
         assert usage.calls == 1
         assert usage.input_tokens == 1_000_000
-        assert usage.cost_usd == pytest.approx(0.14, rel=1e-6)
+        # One million input tokens at the addressed or served model's active rate.
+        card = load_default_pricing().get("deepseek-v4-flash", datetime.now(UTC))
+        assert usage.cost_usd == pytest.approx(card.input_per_1m, rel=1e-6)
 
 
 class TestPriceableModelHelper:
