@@ -302,7 +302,7 @@ def test_transient_provider_error_propagates_for_the_sdk_to_retry(monkeypatch):
     status/connection failures). It is not swallowed here."""
     from openai import APIConnectionError
 
-    client, fake = _scripted_client([APIConnectionError(request=httpx.Request("POST", "https://router.example/v1/chat/completions"))])
+    client, fake = _scripted_client([APIConnectionError(request=httpx.Request("POST", "https://router.invalid/v1/chat/completions"))])
     with pytest.raises(APIConnectionError):
         client.complete("thesis", agent_id="a", system="s", user="u", response_model=_Out)
     assert len(fake.calls) == 1
@@ -406,7 +406,7 @@ def test_agent_telemetry_counts_a_transport_error_with_unreported_attempts(monke
     guessed as 1."""
     from openai import APIConnectionError
 
-    client, _ = _scripted_client([APIConnectionError(request=httpx.Request("POST", "https://router.example/v1/chat/completions"))])
+    client, _ = _scripted_client([APIConnectionError(request=httpx.Request("POST", "https://router.invalid/v1/chat/completions"))])
     with pytest.raises(APIConnectionError):
         client.complete("thesis", agent_id="a", system="s", user="u", response_model=_Out)
     tel = client.agent_telemetry()["a"]
