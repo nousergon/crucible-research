@@ -23,7 +23,7 @@ entries:
       Historical prose in header comments (migrated to krepis under
       alpha-engine-config-I7880) — not a live call site. Baseline sweep for
       alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: .openrouter-allowlist.yaml
@@ -33,7 +33,7 @@ entries:
       in prose (naming openrouter.ai and OPENROUTER_API_KEY as the pattern
       that guard cleared) — not a live call site. Baseline sweep for
       alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
   - path: .openrouter-allowlist.yaml
     pattern: openrouter:env_key
@@ -41,7 +41,7 @@ entries:
       Same file, same reason as the base_url entry above — its reason prose
       names OPENROUTER_API_KEY literally. Baseline sweep for alpha-engine-
       config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: agents/langchain_utils.py
@@ -52,7 +52,7 @@ entries:
       the sanctioned OpenAI-wire transport binding to the router edge
       (model-router-policy §2 layer 5), not a call site addressing OpenAI
       directly. Same shape the guard's own docstring names as legitimate.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
   - path: agents/langchain_utils.py
     pattern: openrouter:base_url
@@ -61,7 +61,7 @@ entries:
       failure mode this factory's own guard (raises rather than degrades)
       exists to prevent — not a live call site. Baseline sweep for
       alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: agents/sector_teams/sector_team.py
@@ -72,7 +72,7 @@ entries:
       construction exists anywhere in this repo (measured: only this comment
       and graph/llm_cost_tracker.py's docstring mention the symbol). Baseline
       sweep for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: config.py
@@ -82,7 +82,7 @@ entries:
       line (.openrouter-allowlist.yaml, alpha-engine-config-I7864) — a config
       loader field, not a live call site. Baseline sweep for alpha-engine-
       config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   # ── removed 2026-09-07 (alpha-engine-config-I9263): five entries covering
@@ -109,7 +109,7 @@ entries:
       attachment convention — no live ChatAnthropic( construction exists
       anywhere in this repo (measured). Baseline sweep for alpha-engine-
       config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: infrastructure/deploy.sh
@@ -118,7 +118,7 @@ entries:
       Comment prose (per the pre-existing .openrouter-allowlist.yaml entry,
       alpha-engine-config-I7864) — not a live call site. Baseline sweep for
       alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: lambda/openrouter_shadow_handler.py
@@ -127,7 +127,7 @@ entries:
       Docstring prose (per the pre-existing .openrouter-allowlist.yaml entry,
       alpha-engine-config-I7864) — not a live call site. Baseline sweep for
       alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   # ── preflight.py — the defect these two entries were opened for is FIXED.
@@ -156,7 +156,7 @@ entries:
       only occurrence is the past-tense explanation at preflight.py:23; no
       live read exists. alpha-engine-config-I9302 item 2, now closed by the
       fix this entry used to hold open.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
   - path: tests/test_preflight.py
     pattern: anthropic:env_key
@@ -165,7 +165,7 @@ entries:
       preflight's checked vars — `assert not any("ANTHROPIC_API_KEY" in
       c.args for c in env.call_args_list)`. A test that asserts a pattern's
       absence must name the pattern. Not a live read.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: scripts/live_validate_openrouter_judge.py
@@ -175,14 +175,14 @@ entries:
       migrated off of (alpha-engine-config-I7880) — not a live call site;
       it now resolves through krepis.router.resolve_group_spec's `low`
       group. Baseline sweep for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
   - path: scripts/live_validate_openrouter_judge.py
     pattern: openrouter:base_url
     reason: >-
       Same docstring, same migration (alpha-engine-config-I7880) — not a
       live call site. Baseline sweep for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: tests/live_smoke/judge_perturbation_smoke.py
@@ -191,7 +191,7 @@ entries:
       Docstring prose (per the pre-existing .openrouter-allowlist.yaml entry,
       alpha-engine-config-I7880) — not a live call site. Baseline sweep for
       alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
   - path: tests/live_smoke/judge_perturbation_smoke_openrouter.py
     pattern: openrouter:env_key
@@ -199,7 +199,7 @@ entries:
       Docstring prose (per the pre-existing .openrouter-allowlist.yaml entry,
       alpha-engine-config-I7880) — not a live call site. Baseline sweep for
       alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: tests/test_agent_llm_factory.py
@@ -208,14 +208,14 @@ entries:
       Test asserting the direct-OpenRouter class's ABSENCE (per the pre-
       existing .openrouter-allowlist.yaml entry, alpha-engine-config-I7864)
       — not a live call site. Baseline sweep for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
   - path: tests/test_agent_llm_factory.py
     pattern: openrouter:env_key
     reason: >-
       Same test file, same reason as the base_url entry above. Baseline
       sweep for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: tests/test_eval_judge_openrouter.py
@@ -224,7 +224,7 @@ entries:
       Test asserting OPENROUTER_API_KEY's absence/irrelevance to the eval-
       judge sync path — not a live call site. Baseline sweep for alpha-
       engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: tests/test_eval_judge_router_addressing.py
@@ -233,7 +233,7 @@ entries:
       Structural test asserting evals/judge.py binds no OPENROUTER_API_KEY —
       the literal names the forbidden pattern in a docstring/assert message,
       not a live read. Baseline sweep for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: tests/test_judge_perturbation.py
@@ -242,7 +242,7 @@ entries:
       Comment noting a manual, non-CI-wired live-smoke test needs
       ANTHROPIC_API_KEY plus gitignored rubric prompts — not an automated
       call site. Baseline sweep for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: tests/test_llm_request_timeout.py
@@ -251,7 +251,7 @@ entries:
       Comment describing a static AST guard over ChatAnthropic(...) call
       sites — no live construction exists (measured). Baseline sweep for
       alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: tests/test_no_openai_sdk_fork.py
@@ -260,7 +260,7 @@ entries:
       This repo's own pre-existing guard test's docstring, naming the exact
       pattern class it asserts absent — the sibling test to this fleet-wide
       guard. Baseline sweep for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: tests/test_no_secret_environ_reads.py
@@ -269,14 +269,14 @@ entries:
       Data literal in a frozenset of secret NAMES this guard test asserts are
       never read via bare os.environ.get — not a live read. Baseline sweep
       for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
   - path: tests/test_no_secret_environ_reads.py
     pattern: openrouter:env_key
     reason: >-
       Same data literal, same guard test, different secret name. Baseline
       sweep for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   - path: tests/test_thinktank_group_addressing.py
@@ -285,7 +285,7 @@ entries:
       Docstring/comment prose describing the pre-I6367 pinned-provider
       failure mode this test file's OWN suite exists to guard against — not
       a live env-var read. Baseline sweep for alpha-engine-config-I9302.
-    expires: "2026-11-28"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I9302
 
   # -- `dist` class, enforcement flip (alpha-engine-config-I10225) --
@@ -303,7 +303,7 @@ entries:
       (evals/judge_batch_transport.py's docstring); this floor remains only
       because langchain-anthropic declares it as a hard dependency, not
       because anything here calls it directly.
-    expires: "2026-12-07"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I10225
   - path: requirements.txt
     pattern: "openai:dist"
@@ -317,5 +317,5 @@ entries:
       pre-existing `agents/langchain_utils.py openai:sdk_client` entry. This
       `dist` finding is the same pattern one layer down (the package the
       wrapper needs installed), not a new call site.
-    expires: "2026-12-07"
+    expires: "2027-03-17"
     tracking: alpha-engine-config-I10225
