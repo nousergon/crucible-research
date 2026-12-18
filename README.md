@@ -3,11 +3,11 @@
 > Part of [**Crucible**](https://nousergon.ai) — a [Nous Ergon](https://nousergon.ai) product: a harness for rigorous AI/ML experiments in finance, an equity research-and-trading system instrumented end-to-end. Repo and S3 names use the underlying project codename `alpha-engine`.
 
 [![Part of Crucible](https://img.shields.io/badge/Part_of-Crucible-1a73e8?style=flat-square)](https://nousergon.ai)
-[![Python](https://img.shields.io/badge/python-3.13+-blue?style=flat-square)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-1C3D5A?style=flat-square)](https://langchain-ai.github.io/langgraph/)
 [![Anthropic Claude](https://img.shields.io/badge/Anthropic_Claude-1a73e8?style=flat-square)](https://www.anthropic.com/)
-[![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-yellow?style=flat-square)](LICENSE)
-[![Phase 2 · Reliability](https://img.shields.io/badge/Phase_2-Reliability-e9c46a?style=flat-square)](https://github.com/nousergon/nousergon-docs#phase-trajectory)
+[![License](https://img.shields.io/github/license/nousergon/crucible-research?style=flat-square)](LICENSE)
+[![Reliability](https://img.shields.io/badge/Reliability-e9c46a?style=flat-square)](https://github.com/nousergon/nousergon-docs#phase-trajectory)
 
 Multi-agent investment-research pipeline. Six sector teams, a CIO, and a macro economist scan the S&P 500+400 weekly, maintain rolling investment theses, and emit `signals.json` for the rest of the system. Built on LangGraph with Anthropic Claude (Haiku per-team, Sonnet for synthesis).
 
@@ -40,6 +40,24 @@ Decision-artifact capture wraps every LLM call site via `LoadedPrompt` (frontmat
 ## Configuration
 
 This repo is **public**. Agent prompts, scoring weights, universe configuration, and proprietary scoring formulas are gitignored locally and stored in the private [`alpha-engine-config`](https://github.com/nousergon/alpha-engine-config) repo. Architecture and approach are public; specific values are private.
+
+## Development and testing
+
+**What it is:** the research stage of Crucible — LangGraph sector teams, a macro economist, and a CIO that produce `signals.json`.
+
+**Why it exists:** every agent decision is captured as a replayable, auditable artifact so prompt and model changes can be measured.
+
+**How to run:** install dependencies (`pip install -r requirements.txt`), then run the pipeline locally with `python dry_run.py`. Production runs are driven by the Lambda handlers in `lambda/` under Step Functions.
+
+**How to test:** the CI suite command is
+
+```bash
+pytest tests/ -v --cov=. --cov-report=term-missing
+```
+
+`tests/test_coverage_scope.py` guards that CI measures the whole repository (`--cov=.`), enforces a single coverage floor, and keeps coverage omissions to a pinned list.
+
+**Deeper docs:** [`OVERVIEW.md`](OVERVIEW.md) (code tour), [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`nousergon-docs`](https://github.com/nousergon/nousergon-docs).
 
 ## Sister repos
 
