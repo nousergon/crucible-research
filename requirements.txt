@@ -359,7 +359,7 @@ pytz~=2026.3
 # SQLite is stdlib; no extra package needed
 
 # Dev / testing
-pytest~=9.1
+pytest~=9.2
 pytest-asyncio~=1.4
 # Bumped 1.0.1 -> 1.2.2 (config#2342): CVE-2026-28684, set_key()/unset_key()
 # followed symlinks when rewriting .env files (arbitrary local file
