@@ -353,7 +353,7 @@ krepis==0.59.161  # raised to 0.59.90 for alpha-engine-config-I13152 (krepis-PR2
 
 # Scheduling / calendar
 exchange-calendars~=4.13
-pytz~=2026.3
+pytz~=2026.6
 
 # DB
 # SQLite is stdlib; no extra package needed
